@@ -1,0 +1,13 @@
+TASK 1 DISASTER RECOVERY - ACTUAL EXECUTION EVIDENCE
+executed_local=2026-11-29T15:33:19+0530
+initialized=data/library.db rows=3 integrity=ok
+backup=backups/library-20261129T100319121553Z.db bytes=8192 sha256=04394e54e4bdd285d1faab8d7fce991fedc42b52fa819e929e433ca225dc9deb separated=true
+primary_before_failure status=200 instance=primary rows=3
+simulated_primary_failure detected=True
+failover status=200 instance=standby rows=3 recovery_ms=3.39
+simulated_database_failure rows_after_delete=0
+restored_from=backups/library-20261129T100319121553Z.db rows=3 integrity=ok
+restore_verification rows=3 exact_match=True integrity=ok recovery_ms=45.62
+defined_rto_seconds=30 defined_rpo_minutes=15
+rto_met=True measured_restore_seconds=0.046
+rpo_met=true potential_data_loss=0_records reason=backup_taken_after_last_committed_change

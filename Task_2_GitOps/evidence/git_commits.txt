@@ -1,0 +1,5 @@
+a814760 (HEAD -> main) fix: roll workload when promoted configuration changes
+698e9ae feat: promote library configuration to v2
+93bc44c fix: run isolated Git daemon with required package
+4e5b546 feat: configure Argo CD automated sync and internal Git source
+c178050 feat: add disaster recovery and initial GitOps deployment

@@ -1,0 +1,88 @@
+{
+  "thresholds_defined_before_rollout": {
+    "max_error_rate_pct": 5.0,
+    "max_p95_ms": 250.0
+  },
+  "rollback_triggered": true,
+  "availability_after_rollback_pct": 100.0,
+  "results": [
+    {
+      "stage": "canary_10_pct",
+      "requests": 200,
+      "v1": 180,
+      "v2": 20,
+      "success": 200,
+      "errors": 0,
+      "success_rate_pct": 100.0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 10.65,
+      "p95_ms": 19.33,
+      "health_criteria_met": true
+    },
+    {
+      "stage": "canary_25_pct",
+      "requests": 200,
+      "v1": 150,
+      "v2": 50,
+      "success": 200,
+      "errors": 0,
+      "success_rate_pct": 100.0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 7.58,
+      "p95_ms": 11.32,
+      "health_criteria_met": true
+    },
+    {
+      "stage": "canary_50_pct",
+      "requests": 200,
+      "v1": 100,
+      "v2": 100,
+      "success": 200,
+      "errors": 0,
+      "success_rate_pct": 100.0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 8.09,
+      "p95_ms": 11.25,
+      "health_criteria_met": true
+    },
+    {
+      "stage": "canary_100_pct",
+      "requests": 200,
+      "v1": 0,
+      "v2": 200,
+      "success": 200,
+      "errors": 0,
+      "success_rate_pct": 100.0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 9.17,
+      "p95_ms": 11.68,
+      "health_criteria_met": true
+    },
+    {
+      "stage": "controlled_failure_at_10_pct",
+      "requests": 200,
+      "v1": 180,
+      "v2": 20,
+      "success": 180,
+      "errors": 20,
+      "success_rate_pct": 90.0,
+      "error_rate_pct": 10.0,
+      "avg_ms": 7.0,
+      "p95_ms": 9.09,
+      "health_criteria_met": false
+    },
+    {
+      "stage": "rollback_100_pct_stable",
+      "requests": 200,
+      "v1": 200,
+      "v2": 0,
+      "success": 200,
+      "errors": 0,
+      "success_rate_pct": 100.0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 6.89,
+      "p95_ms": 10.17,
+      "health_criteria_met": true
+    }
+  ]
+}

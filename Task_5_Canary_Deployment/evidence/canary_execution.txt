@@ -1,0 +1,11 @@
+TASK 5 CANARY DEPLOYMENT - ACTUAL EXECUTION EVIDENCE
+executed_local=2026-11-29T16:02:08+0530
+thresholds_predeclared max_error_rate_pct=5.0 max_p95_ms=250.0
+stage=canary_10_pct requests=200 v1=180 v2=20 success=200 errors=0 success_rate_pct=100.0 error_rate_pct=0.0 avg_ms=10.65 p95_ms=19.33 criteria_met=True
+stage=canary_25_pct requests=200 v1=150 v2=50 success=200 errors=0 success_rate_pct=100.0 error_rate_pct=0.0 avg_ms=7.58 p95_ms=11.32 criteria_met=True
+stage=canary_50_pct requests=200 v1=100 v2=100 success=200 errors=0 success_rate_pct=100.0 error_rate_pct=0.0 avg_ms=8.09 p95_ms=11.25 criteria_met=True
+stage=canary_100_pct requests=200 v1=0 v2=200 success=200 errors=0 success_rate_pct=100.0 error_rate_pct=0.0 avg_ms=9.17 p95_ms=11.68 criteria_met=True
+stage=controlled_failure_at_10_pct requests=200 v1=180 v2=20 success=180 errors=20 success_rate_pct=90.0 error_rate_pct=10.0 avg_ms=7.0 p95_ms=9.09 criteria_met=False
+stage=rollback_100_pct_stable requests=200 v1=200 v2=0 success=200 errors=0 success_rate_pct=100.0 error_rate_pct=0.0 avg_ms=6.89 p95_ms=10.17 criteria_met=True
+rollback_triggered=True
+availability_after_rollback_pct=100.0

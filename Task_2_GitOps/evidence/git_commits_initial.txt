@@ -1,0 +1,2 @@
+4e5b546 (HEAD -> main) feat: configure Argo CD automated sync and internal Git source
+c178050 feat: add disaster recovery and initial GitOps deployment

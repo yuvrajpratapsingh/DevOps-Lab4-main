@@ -1,0 +1,17 @@
+NAME                               READY   STATUS        RESTARTS   AGE    IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/library-app-6c54c9dc84-vvtn9   1/1     Terminating   0          3m4s   10.244.0.15   lab4-control-plane   <none>           <none>
+pod/library-app-7c89c6c4cd-g5rhb   1/1     Running       0          17s    10.244.0.17   lab4-control-plane   <none>           <none>
+
+NAME                  TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE    SELECTOR
+service/library-app   ClusterIP   10.96.11.204   <none>        80/TCP    3m4s   app=library-app
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES            SELECTOR
+deployment.apps/library-app   1/1     1            1           3m4s   app          lab4-library:v1   app=library-app
+
+NAME                                     DESIRED   CURRENT   READY   AGE    CONTAINERS   IMAGES            SELECTOR
+replicaset.apps/library-app-6c54c9dc84   0         0         0       3m4s   app          lab4-library:v1   app=library-app,pod-template-hash=6c54c9dc84
+replicaset.apps/library-app-7c89c6c4cd   1         1         1       17s    app          lab4-library:v1   app=library-app,pod-template-hash=7c89c6c4cd
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      3m4s
+configmap/library-config     1      3m4s

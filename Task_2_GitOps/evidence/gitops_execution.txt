@@ -1,0 +1,26 @@
+TASK 2 GITOPS - ACTUAL EXECUTION EVIDENCE
+executed_local=2026-11-29T15:56:44+0530
+cluster=kind-lab4
+initial_application=Synced/Healthy
+git_revision=a814760adbd2c68154f50bfbc63f2e1b4358edb9
+desired_config=v2
+http_response={"application":"library-management","version":"v2"}
+
+configmap/library-config patched
+drift_introduced=manual-drift
+self_healed_value=v2
+final_application=Synced/Healthy
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/library-app   1/1     1            1           3m4s
+
+NAME                               READY   STATUS        RESTARTS   AGE
+pod/library-app-6c54c9dc84-vvtn9   1/1     Terminating   0          3m4s
+pod/library-app-7c89c6c4cd-g5rhb   1/1     Running       0          17s
+
+NAME                  TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/library-app   ClusterIP   10.96.11.204   <none>        80/TCP    3m4s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      3m4s
+configmap/library-config     1      3m4s
+automated_sync=true prune=true selfHeal=true

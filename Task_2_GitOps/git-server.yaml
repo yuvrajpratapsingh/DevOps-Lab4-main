@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: git-server
+  namespace: argocd
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: git-server}
+  template:
+    metadata:
+      labels: {app: git-server}
+    spec:
+      containers:
+        - name: git
+          image: lab4-git-server:v3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9418
+          readinessProbe:
+            tcpSocket: {port: 9418}
+            initialDelaySeconds: 2
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: git-server
+  namespace: argocd
+spec:
+  selector: {app: git-server}
+  ports:
+    - port: 9418
+      targetPort: 9418

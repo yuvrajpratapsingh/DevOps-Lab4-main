@@ -1,0 +1,141 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{},"name":"library-gitops","namespace":"argocd"},"spec":{"destination":{"namespace":"library-gitops","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"Task_2_GitOps/k8s","repoURL":"git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git","targetRevision":"main"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true"]}}}
+  creationTimestamp: "2026-11-29T10:23:39Z"
+  generation: 41
+  name: library-gitops
+  namespace: argocd
+  resourceVersion: "2067"
+  uid: 40f9a078-351d-4279-9e41-23438baae563
+spec:
+  destination:
+    namespace: library-gitops
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: Task_2_GitOps/k8s
+    repoURL: git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-11-29T10:26:33Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-11-29T10:23:41Z"
+    deployedAt: "2026-11-29T10:23:42Z"
+    id: 0
+    initiatedBy:
+      automated: true
+    revision: 4e5b546dc8bcc646344d659fa319036047e9c87f
+    source:
+      path: Task_2_GitOps/k8s
+      repoURL: git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git
+      targetRevision: main
+  - deployStartedAt: "2026-11-29T10:25:26Z"
+    deployedAt: "2026-11-29T10:25:26Z"
+    id: 1
+    initiatedBy:
+      automated: true
+    revision: 698e9aeaed5ae4f29bcb8ca90d1ee034188f143d
+    source:
+      path: Task_2_GitOps/k8s
+      repoURL: git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git
+      targetRevision: main
+  - deployStartedAt: "2026-11-29T10:26:29Z"
+    deployedAt: "2026-11-29T10:26:29Z"
+    id: 2
+    initiatedBy:
+      automated: true
+    revision: a814760adbd2c68154f50bfbc63f2e1b4358edb9
+    source:
+      path: Task_2_GitOps/k8s
+      repoURL: git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git
+      targetRevision: main
+  operationState:
+    finishedAt: "2026-11-29T10:26:45Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        limit: 5
+      sync:
+        autoHealAttemptsCount: 1
+        prune: true
+        resources:
+        - kind: ConfigMap
+          name: library-config
+        revision: a814760adbd2c68154f50bfbc63f2e1b4358edb9
+        source:
+          path: Task_2_GitOps/k8s
+          repoURL: git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git
+          targetRevision: main
+        syncOptions:
+        - CreateNamespace=true
+    phase: Succeeded
+    startedAt: "2026-11-29T10:26:45Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: ConfigMap
+        message: configmap/library-config configured
+        name: library-config
+        namespace: library-gitops
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: a814760adbd2c68154f50bfbc63f2e1b4358edb9
+      source:
+        path: Task_2_GitOps/k8s
+        repoURL: git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git
+        targetRevision: main
+  reconciledAt: "2026-11-29T10:26:45Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: ConfigMap
+    name: library-config
+    namespace: library-gitops
+    status: Synced
+    version: v1
+  - kind: Namespace
+    name: library-gitops
+    status: Synced
+    version: v1
+  - kind: Service
+    name: library-app
+    namespace: library-gitops
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: library-app
+    namespace: library-gitops
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Kustomize
+  summary:
+    images:
+    - lab4-library:v1
+  sync:
+    comparedTo:
+      destination:
+        namespace: library-gitops
+        server: https://kubernetes.default.svc
+      source:
+        path: Task_2_GitOps/k8s
+        repoURL: git://git-server.argocd.svc.cluster.local:9418/lab4-gitops.git
+        targetRevision: main
+    revision: a814760adbd2c68154f50bfbc63f2e1b4358edb9
+    status: Synced
